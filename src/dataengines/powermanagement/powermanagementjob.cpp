@@ -47,10 +47,10 @@ void PowerManagementJob::start()
         m_sleepInhibitionCookie = reply.isValid() ? reply.value() : -1;
         setResult(reply.isValid());
         if (reply.isValid() && !parameters().value(QStringLiteral("silent")).toBool()) {
-            QDBusMessage osdMsg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.plasmashell"),
-                                                                 QStringLiteral("/org/kde/osdService"),
-                                                                 QStringLiteral("org.kde.osdService"),
-                                                                 QStringLiteral("powerManagementInhibitedChanged"));
+            QDBusMessage osdMsg = QDBusMessage::createMethodCall(QStringLiteral("org.sonicde.sonicshell"),
+                QStringLiteral("/org/sonicde/osdService"),
+                QStringLiteral("org.sonicde.osdService"),
+                QStringLiteral("powerManagementInhibitedChanged"));
             osdMsg << true;
             QDBusConnection::sessionBus().asyncCall(osdMsg);
         }
@@ -65,10 +65,10 @@ void PowerManagementJob::start()
         m_sleepInhibitionCookie = reply.isValid() ? -1 : m_sleepInhibitionCookie; // reset cookie if the stop request was successful
         setResult(reply.isValid());
         if (reply.isValid() && !parameters().value(QStringLiteral("silent")).toBool()) {
-            QDBusMessage osdMsg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.plasmashell"),
-                                                                 QStringLiteral("/org/kde/osdService"),
-                                                                 QStringLiteral("org.kde.osdService"),
-                                                                 QStringLiteral("powerManagementInhibitedChanged"));
+            QDBusMessage osdMsg = QDBusMessage::createMethodCall(QStringLiteral("org.sonicde.sonicshell"),
+                QStringLiteral("/org/sonicde/osdService"),
+                QStringLiteral("org.sonicde.osdService"),
+                QStringLiteral("powerManagementInhibitedChanged"));
             osdMsg << false;
             QDBusConnection::sessionBus().asyncCall(osdMsg);
         }
@@ -107,10 +107,10 @@ void PowerManagementJob::start()
             this);
         return;
     } else if (operation == QLatin1String("showPowerProfileOsd")) {
-        QDBusMessage osdMsg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.plasmashell"),
-                                                             QStringLiteral("/org/kde/osdService"),
-                                                             QStringLiteral("org.kde.osdService"),
-                                                             QStringLiteral("powerProfileChanged"));
+        QDBusMessage osdMsg = QDBusMessage::createMethodCall(QStringLiteral("org.sonicde.sonicshell"),
+            QStringLiteral("/org/sonicde/osdService"),
+            QStringLiteral("org.sonicde.osdService"),
+            QStringLiteral("powerProfileChanged"));
         osdMsg << parameters().value(QStringLiteral("profile")).toString();
         QDBusConnection::sessionBus().call(osdMsg);
     }

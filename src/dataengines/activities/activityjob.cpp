@@ -65,10 +65,10 @@ void ActivityJob::start()
         return;
     }
     if (operation == QLatin1String("toggleActivityManager")) {
-        QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.plasmashell"),
-                                                              QStringLiteral("/PlasmaShell"),
-                                                              QStringLiteral("org.kde.PlasmaShell"),
-                                                              QStringLiteral("toggleActivityManager"));
+        QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.sonicde.sonicshell"),
+            QStringLiteral("/SonicShell"),
+            QStringLiteral("org.sonicde.SonicShell"),
+            QStringLiteral("toggleActivityManager"));
         QDBusConnection::sessionBus().call(message, QDBus::NoBlock);
         setResult(true);
         return;
